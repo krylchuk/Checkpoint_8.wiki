@@ -882,17 +882,19 @@ Como hemos podido ver, se pueden hacer un montón de cosas con la Desestructurac
 
 # ¿Qué hace el operador de extensión en JS?
 
+![banner_javascript](https://github.com/krylchuk/Checkpoint_7_images/blob/main/banner_javascript.png)
+
 El spread operator u Operador de expansión, también conocido como ‘los tres puntos `(…)`, es un operador incorporado por ECMAScript 6, permite que una expresión sea expandida donde se esperan múltiples argumentos o elementos.
 
 Vamos con ejemplos de una vez. Para los ejemplos usaré [Repl.it](https://repl.it/languages/javascript), que es un IDE, editor, compilador, intérprete y REPL en línea (no necesitas instalar nada).
 
 Si declaramos un array y lo imprimimos, este se verá como tal (un array):
 
-IMAGE1 https://edgarjayo.wordpress.com/2020/09/08/spread-operator-en-javascript/
+![spread_operator_ejemplo](https://github.com/krylchuk/Checkpoint_7_images/blob/main/01_ejayo_spread_operator_ejemplo.png)
 
 Si aplicamos el Spread Operador al imprimir, obtendremos cada valor por separado:
 
-IMAGE2
+![spread_operator_ejemplo-1](https://github.com/krylchuk/Checkpoint_7_images/blob/main/02_ejayo_spread_operator_ejemplo-1.png)
 
 ¿Cuánto usarlo? A continuación unos ejemplos.
 
@@ -902,26 +904,27 @@ IMAGE2
 
 Por ejemplo tenemos dos arrays, el primero llamado aula con 3 alumnos y un segundo array con 2 alumnos. Si queremos agregar los 2 alumnos al aula, podríamos usar push:
 
-IMAGE3
+![ejayo_spread_operator_ejemplo.png](https://github.com/krylchuk/Checkpoint_7_images/blob/main/03_ejayo_spread_operator_ejemplo.png)
 
 Si los alumnos a agregar son varios podrías pensar en un bucle para recorrerlo y con un push en cada iteración agregarlo a la clase.
 
 Pero podemos simplicar usando el `Spread Operator`, quedando más fácil:
 
-IMAGE4
+![ejayo_spread_operator_ejemplo](https://github.com/krylchuk/Checkpoint_7_images/blob/main/04_ejayo_spread_operator_ejemplo.png)
 
 Claro que no siempre tendrás que usar el push para añadir un array dentro de otro, eso lo podrás aplicar de acuerdo a tu necesidad. Por ejemplo en este otro ejemplo sencillo:
 
-IMAGE5
+![ejayo_spread_operator_ejemplo.](https://github.com/krylchuk/Checkpoint_7_images/blob/main/05_ejayo_spread_operator_ejemplo.png)
 
 ## Concatenar arrays
 
 Generalmente usamos la función ‘concat‘ para concatenar arrays, pero con el spread operator también podemos realizar una concatenación. En el siguiente ejemplo defino 2 array, luego en un tercer array llamado arrCon los concatenamos:
 
+![ejayo_spread_operator_ejemplo](https://github.com/krylchuk/Checkpoint_7_images/blob/main/06_ejayo_spread_operator_ejemplo.png)
 
 Para crear una copia o clonar también podemos usar el spread operator:
 
-IMAGE6
+![ejayo_spread_operator_ejemplo](https://github.com/krylchuk/Checkpoint_7_images/blob/main/07_ejayo_spread_operator_ejemplo.png)
 
 ## Enviar parámetros indefinidos a una función
 
@@ -929,9 +932,12 @@ Para este ejemplo usaré la librería `Math`.
 
 Para este ejemplo imaginemos que tenemos un array de números el cual no conocemos la cantidad de elementos o longitud, y queremos obtener el mínimo, tal vez lo primero que podemos pensar es aplicar la función `apply`:
 
-IMAGE7
+![ejayo_spread_operator_ejemplo.](https://github.com/krylchuk/Checkpoint_7_images/blob/main/09_1_ejayo_spread_operator_ejemplo.png)
+
+
 Pero la tarea se hace más fácil con el operador de expansión:
-IMAGE8
+
+![spread_operator_ejemplo](https://github.com/krylchuk/Checkpoint_7_images/blob/main/09_2_ejayo_spread_operator_ejemplo.png)
 
 ## Eliminar elementos duplicados
 
@@ -939,14 +945,14 @@ Algo tan simple como eliminar elementos duplicados nos solía hacer gastar algun
 
 Primero apliquemos directamente Set al array, veremos que nos devuelve un objeto (observa que el resultado en la pantalla negra es tipo Set):
 
-IMAGE9
+![ejayo_spread_operator_ejemplo](https://github.com/krylchuk/Checkpoint_7_images/blob/main/10_1_ejayo_spread_operator_ejemplo.png)
+
 Pero si queremos que el resultado sea un array, aplicamos spread operator al Set, preste atención que ahora todo lo ponemos entre corchetes ([]) y ponemos los tres puntos antes del new Set:
 
 
 ## También aplica para objetos
 
-Un pequeño ejemplo:
-
+![ejayo_spread_operator_ejemplo](https://github.com/krylchuk/Checkpoint_7_images/blob/main/10_1_ejayo_spread_operator_ejemplo.png)
 
 Como puedes ver este nuevo operador nos va ser de mucha ayuda.
 
@@ -1291,3 +1297,70 @@ La sintaxis:
 // funciona solamente dentro de funciones async
 let value = await promise;
 ```
+`await` hace que JavaScript espere hasta que la promesa responda y devuelve su resultado.
+
+Aquí hay un ejemplo con una promesa que resuelve en 1 segundo:
+```
+async function f() {
+
+  let promise = new Promise((resolve, reject) => {
+    setTimeout(() => resolve("¡Hecho!"), 1000)
+  });
+
+  let result = await promise; // espera hasta que la promesa se resuelva (*)
+
+  alert(result); // "¡Hecho!"
+}
+
+f();
+```
+La ejecución de la función es pausada en la línea `(*)` y se reanuda cuando la promesa responde, con `result` volviéndose su resultado. Entonces el código arriba muestra “¡Hecho!” en un segundo.
+
+Enfaticemos: `await` literalmente suspende la ejecución de la función hasta que se establezca la promesa, y luego la reanuda con el resultado de la promesa. Eso no cuesta ningún recurso de CPU, porque el motor de JavaScript puede hacer otros trabajos mientras tanto: ejecutar otros scripts, manejar eventos, etc.
+
+Es simplemente una sintaxis más elegante para tener el resultado de una promesa que `promise.then`, es más fácil de leer y de escribir.
+
+Tomemos el ejemplo `showAvatar()` del capítulo Encadenamiento de promesas y rescribámoslo usando `async/await`:
+
+1. Necesitaremos reemplazar los llamados `.then` con `await`.
+1. También debemos hacer que la función sea `async` para que aquellos funcionen.
+```
+async function showAvatar() {
+
+  // leer nuestro JSON
+  let response = await fetch('/article/promise-chaining/user.json');
+  let user = await response.json();
+
+  // leer usuario github
+  let githubResponse = await fetch(`https://api.github.com/users/${user.name}`);
+  let githubUser = await githubResponse.json();
+
+  // muestra el avatar
+  let img = document.createElement('img');
+  img.src = githubUser.avatar_url;
+  img.className = "promise-avatar-example";
+  document.body.append(img);
+
+  // espera 3 segundos
+  await new Promise((resolve, reject) => setTimeout(resolve, 3000));
+
+  img.remove();
+
+  return githubUser;
+}
+
+showAvatar();
+```
+
+## Resumen
+El comando `async` antes de una función tiene dos efectos:
+
+1. Hace que siempre devuelva una promesa.
+1. Permite que sea usado `await` dentro de ella.
+El comando `await` antes de una promesa hace que JavaScript espere hasta que la promesa responda. Entonces:
+
+1. Si es un error, la excepción es generada — lo mismo que si `throw error` fuera llamado en ese mismo lugar.
+1. De otro modo, devuelve el resultado.
+Juntos proveen un excelente marco para escribir código asincrónico que es fácil de leer y escribir.
+
+Con `async/await` raramente necesitamos escribir `promise.then/catch`, pero aún no deberíamos olvidar que están basados en promesas porque a veces (ej. como en el nivel superior de código) tenemos que usar esos métodos. También `Promise.all` es adecuado cuando esperamos por varias tareas simultáneas.
