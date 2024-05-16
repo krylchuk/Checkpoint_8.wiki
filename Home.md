@@ -877,4 +877,417 @@ function person({ nombre: x = "Sarah", trabajo: y = "Desarrollador" } = {}) {
 }
 
 person({ nombre }); // "Sarah"
+```
 Como hemos podido ver, se pueden hacer un montón de cosas con la Desestructuración de Arreglos y Objectos.
+
+# ¿Qué hace el operador de extensión en JS?
+
+El spread operator u Operador de expansión, también conocido como ‘los tres puntos `(…)`, es un operador incorporado por ECMAScript 6, permite que una expresión sea expandida donde se esperan múltiples argumentos o elementos.
+
+Vamos con ejemplos de una vez. Para los ejemplos usaré [Repl.it](https://repl.it/languages/javascript), que es un IDE, editor, compilador, intérprete y REPL en línea (no necesitas instalar nada).
+
+Si declaramos un array y lo imprimimos, este se verá como tal (un array):
+
+IMAGE1 https://edgarjayo.wordpress.com/2020/09/08/spread-operator-en-javascript/
+
+Si aplicamos el Spread Operador al imprimir, obtendremos cada valor por separado:
+
+IMAGE2
+
+¿Cuánto usarlo? A continuación unos ejemplos.
+
+//Enviar elementos en un array a una función
+
+## Añadir un array a otro array
+
+Por ejemplo tenemos dos arrays, el primero llamado aula con 3 alumnos y un segundo array con 2 alumnos. Si queremos agregar los 2 alumnos al aula, podríamos usar push:
+
+IMAGE3
+
+Si los alumnos a agregar son varios podrías pensar en un bucle para recorrerlo y con un push en cada iteración agregarlo a la clase.
+
+Pero podemos simplicar usando el `Spread Operator`, quedando más fácil:
+
+IMAGE4
+
+Claro que no siempre tendrás que usar el push para añadir un array dentro de otro, eso lo podrás aplicar de acuerdo a tu necesidad. Por ejemplo en este otro ejemplo sencillo:
+
+IMAGE5
+
+## Concatenar arrays
+
+Generalmente usamos la función ‘concat‘ para concatenar arrays, pero con el spread operator también podemos realizar una concatenación. En el siguiente ejemplo defino 2 array, luego en un tercer array llamado arrCon los concatenamos:
+
+
+Para crear una copia o clonar también podemos usar el spread operator:
+
+IMAGE6
+
+## Enviar parámetros indefinidos a una función
+
+Para este ejemplo usaré la librería `Math`.
+
+Para este ejemplo imaginemos que tenemos un array de números el cual no conocemos la cantidad de elementos o longitud, y queremos obtener el mínimo, tal vez lo primero que podemos pensar es aplicar la función `apply`:
+
+IMAGE7
+Pero la tarea se hace más fácil con el operador de expansión:
+IMAGE8
+
+## Eliminar elementos duplicados
+
+Algo tan simple como eliminar elementos duplicados nos solía hacer gastar algunas líneas de código más, hacíamos un bucle para ir comparando y finalmente obtener el (o los) duplicado. Con el operador de expansión se nos hace más fácil, para ello debemos echar mano del objeto `Set`.
+
+Primero apliquemos directamente Set al array, veremos que nos devuelve un objeto (observa que el resultado en la pantalla negra es tipo Set):
+
+IMAGE9
+Pero si queremos que el resultado sea un array, aplicamos spread operator al Set, preste atención que ahora todo lo ponemos entre corchetes ([]) y ponemos los tres puntos antes del new Set:
+
+
+## También aplica para objetos
+
+Un pequeño ejemplo:
+
+
+Como puedes ver este nuevo operador nos va ser de mucha ayuda.
+
+# ¿Qué es la programación orientada a objetos?
+
+La programación orientada a objetos en JavaScript es un paradigma de programación que se basa en el uso de objetos para modelar y manipular los datos y el comportamiento de un programa. En este enfoque, los objetos son entidades que contienen datos y funciones que actúan sobre esos datos.
+
+En JavaScript, los objetos son una parte fundamental del lenguaje y están presentes en todas partes. Los objetos en JavaScript se definen utilizando la sintaxis de llaves y pares clave-valor. Por ejemplo, un objeto que representa a una persona podría tener las propiedades `nombre` y `edad`:
+
+```javascript
+let persona = {
+  nombre: 'Juan',
+  edad: 30
+};
+```
+
+Además de definir objetos de forma literal como en el ejemplo anterior, en JavaScript también se pueden crear objetos utilizando funciones constructoras o clases. Por ejemplo, se puede definir una clase `Persona` con un constructor que inicialice las propiedades `nombre` y `edad`:
+
+```javascript
+class Persona {
+  constructor(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+  }
+}
+```
+
+Una vez definida la clase `Persona`, se pueden crear instancias de esta clase utilizando la palabra clave `new`:
+
+```javascript
+let juan = new Persona('Juan', 30);
+```
+
+La programación orientada a objetos en JavaScript se utiliza principalmente para organizar y estructurar el código de una manera que sea más fácil de entender, mantener y ampliar. Al encapsular los datos y el comportamiento en objetos, se pueden crear abstracciones que simplifiquen la resolución de problemas complejos y promuevan la reutilización de código.
+
+Algunas buenas prácticas a la hora de programar en JavaScript orientado a objetos incluyen seguir los principios de encapsulamiento, herencia y polimorfismo, así como utilizar patrones de diseño como el patrón de módulo y el patrón de constructor.
+
+la programación orientada a objetos en JavaScript es una técnica poderosa y versátil que permite crear código más modular, robusto y mantenible. Su uso es fundamental en el desarrollo de aplicaciones web modernas y su dominio puede marcar la diferencia entre un código de calidad y uno que resulte difícil de mantener y escalar.
+
+## La base de la POO en JavaScript
+
+La POO en JavaScript se basa en la creación de clases, que son plantillas para la creación de objetos. Las clases se definen utilizando la sintaxis de la declaración de clase introducida en ECMAScript 2015.
+
+En este ejemplo, creamos una clase llamada Persona. La clase tiene un constructor que acepta dos parámetros: `nombre` y `edad`. Estos parámetros nos permiten establecer el nombre y la edad de cada instancia de la clase.
+```
+	class Persona {
+  constructor(nombre, edad) {
+    this.nombre = nombre
+    this.edad = edad
+  }
+ 
+  saludar() {
+    console.log(`Hola, mi nombre es ${this.nombre} y tengo ${this.edad} años.`)
+  }
+}
+```
+El constructor de la clase asigna los valores de los parámetros a las propiedades correspondientes de la instancia utilizando la sintaxis `this.nombre = nombre y this.edad = edad`.
+
+Además del constructor, la clase Persona también tiene un método llamado `saludar()`. Este método muestra un mensaje por consola utilizando los valores de las propiedades nombre y edad de la instancia.
+```
+const persona1 = new Persona("Juan", 25)
+persona1.saludar() // ¡Hola! Mi nombre es Juan y tengo 25 años.
+ 
+const persona2 = new Persona("María", 30)
+persona2.saludar() // ¡Hola! Mi nombre es María y tengo 30 años.
+```
+En el ejemplo anterior, creamos dos instancias de la clase Persona utilizando el operador new. Luego, llamamos al método `saludar()` en cada instancia, lo que muestra un mensaje personalizado en la consola con el nombre y la edad de cada persona.
+
+La clase `Persona` es un ejemplo básico de cómo crear una estructura de objeto reutilizable en JavaScript. A medida que avances en tu conocimiento de JavaScript, podrás agregar más propiedades y métodos a la clase para expandir su funcionalidad y hacerla aún más útil en tus aplicaciones.
+
+## Encapsulamiento
+
+El encapsulamiento permite proteger los datos y ocultar su implementación interna. En JavaScript, puedes utilizar una convención de nomenclatura o técnicas de encapsulamiento para indicar que el atributo es privado, pero el acceso no será restringido.
+
+Por ejemplo, podrías nombrar la variable como `_saldo` para indicar que es un miembro privado, aunque no esté técnicamente protegido de accesos externos.
+```
+class CuentaBancaria {
+  constructor() {
+    this._saldo = 0
+  }
+ 
+  depositar(cantidad) {
+    this._saldo += cantidad
+  }
+ 
+  retirar(cantidad) {
+    if (cantidad <= this._saldo) {
+      this._saldo -= cantidad
+    } else {
+      console.log("Saldo insuficiente.")
+    }
+  }
+ 
+  obtenerSaldo() {
+    return this._saldo
+  }
+}
+ 
+let cb = new CuentaBancaria()
+ 
+cb.depositar(1500)
+cb.retirar(1000)
+ 
+console.log(cb.obtenerSaldo()) // 500
+```
+
+En este caso, el uso del prefijo `_` en `this._saldo` indica que es un miembro privado, pero es importante destacar que esto no impide el acceso directo desde fuera de la clase. Es una convención de nomenclatura utilizada para indicar que el atributo es considerado como privado y se espera que se acceda a través de los métodos públicos de la clase.
+
+# Polimorfismo
+
+En JavaScript, podemos lograr el polimorfismo utilizando la técnica de sobreescritura de métodos, es una característica de la herencia que nos permite redefinir un método en una clase derivada para proporcionar una implementación específica.
+
+Cuando una clase derivada tiene un método con el mismo nombre que un método en la clase base, el método de la clase derivada reemplaza al de la clase base. Esto significa que al llamar al método en un objeto de la clase derivada, se ejecutará la implementación específica de esa clase, en lugar de la implementación de la clase base.
+```
+class Animal {
+  hacerSonido() {
+    console.log("El animal hace un sonido.")
+  }
+}
+ 
+class Perro extends Animal {
+  hacerSonido() {
+    console.log("El perro ladra: ¡Guau, guau!")
+  }
+}
+ 
+class Gato extends Animal {
+  hacerSonido() {
+    console.log("El gato maulla: ¡Miau, miau!")
+  }
+}
+ 
+const animal1 = new Perro()
+const animal2 = new Gato()
+ 
+animal1.hacerSonido() // El perro ladra: ¡Guau, guau!
+animal2.hacerSonido() // El gato maulla: ¡Miau, miau!
+```
+En el ejemplo anterior, hemos definido la clase base `Animal` y las clases derivadas `Perro` y `Gato`. Ambas clases derivadas tienen su propia implementación del método `hacerSonido()`. Cuando creamos instancias de las clases Perro y Gato y llamamos al método `hacerSonido()`, se ejecutará la implementación correspondiente de cada clase.
+
+Este comportamiento de sobreescritura de métodos nos permite lograr el polimorfismo, ya que podemos tratar los objetos de las clases derivadas como objetos de la clase base y llamar a los métodos correspondientes, y la ejecución se realizará de manera polimórfica, es decir, se utilizará la implementación específica de cada objeto.
+
+El polimorfismo en JavaScript nos permite escribir código más flexible y extensible, ya que podemos trabajar con diferentes objetos de clases derivadas utilizando una interfaz común proporcionada por la clase base. Esto facilita la reutilización de código y nos permite diseñar estructuras más escalables y modulares.
+
+## Abstracción
+
+La abstracción consiste en definir clases abstractas o interfaces para establecer comportamientos comunes entre varias clases. En JavaScript, no hay soporte nativo para clases abstractas o interfaces, pero podemos simularlos utilizando convenciones de nomenclatura y documentación. Por ejemplo:
+```
+class Vehiculo {
+  // Método abstracto simulado
+  conducir() {
+    throw new Error("Método conducir() debe ser implementado.")
+  }
+}
+ 
+class Automovil extends Vehiculo {
+  conducir() {
+    console.log("Conduciendo el automóvil.")
+  }
+}
+ 
+class Motocicleta extends Vehiculo {
+  conducir() {
+    console.log("Conduciendo la motocicleta.")
+  }
+}
+ 
+let elVehiculo = new Vehiculo()
+let elAutomovil = new Automovil()
+let laMotocicleta = new Motocicleta()
+ 
+elAutomovil.conducir() // Conduciendo el automóvil.
+laMotocicleta.conducir() // Conduciendo la motocicleta.
+elVehiculo.conducir() // Error: Método conducir() debe ser implementado.
+```
+La clase `Vehiculo` se define como una clase abstracta mediante la definición de un método `conducir()` sin una implementación concreta. Al marcar este método con la palabra clave `throw new Error`, indicamos que cualquier intento de llamar a este método directamente en la clase abstracta o en una instancia de la clase abstracta resultará en un error. Esto sirve como una señal para las clases derivadas de que deben implementar este método de forma obligatoria.
+
+En JavaScript no se producirá un error al intentar crear una instancia de una clase abstracta, ya que no hay soporte nativo para clases abstractas. La instancia se creará sin problemas, pero es importante tener en cuenta que la intención detrás de marcar una clase como abstracta es indicar que no se debe crear una instancia directamente de ella.
+
+Esta simulación de clases abstractas en JavaScript nos permite establecer un contrato entre la clase abstracta y las clases derivadas, asegurando que las clases derivadas implementen los comportamientos requeridos. Esto nos brinda un nivel de abstracción y flexibilidad en nuestro código, al definir comportamientos comunes en una clase abstracta y permitir que las clases derivadas agreguen funcionalidades adicionales según sea necesario.
+
+## En conclusión
+La Programación Orientada a Objetos en JavaScript te proporciona una forma estructurada y modular de escribir código. A través de la creación de clases, herencia, encapsulamiento, polimorfismo y abstracción, puedes desarrollar aplicaciones más flexibles, mantenibles y escalables.
+
+# ¿Qué es una promesa en JS?
+
+Una promesa en JavaScript es un objeto que representa un valor que puede estar disponible de forma asíncrona en el futuro. Las promesas son utilizadas para manejar operaciones asincrónicas de una manera más fácil y más limpia que el uso de callbacks.
+
+Las promesas tienen tres estados posibles: pendiente, cumplida o rechazada. Cuando una promesa se crea, está en estado pendiente. Una vez que la operación asíncrona se completa con éxito, la promesa se cumple y se devuelve el valor deseado. Si la operación asíncrona falla, la promesa se rechaza y se devuelve un motivo de error.
+
+## Sintaxis
+
+La sintaxis del constructor para un objeto promesa es:
+```
+let promise = new Promise(function(resolve, reject) {
+  // Ejecutor (el código productor, "cantante")
+});
+```
+La función pasada a `new Promise` se llama ejecutor. Cuando se crea `new Promise`, el ejecutor corre automáticamente. Este contiene el código productor que a la larga debería producir el resultado. En términos de la analogía anterior: el ejecutor es el “cantante”.
+
+Sus argumentos `resolve` y `reject` son callbacks proporcionadas por el propio JavaScript. Nuestro código solo está dentro del ejecutor.
+
+Cuando el ejecutor obtiene el resultado (más tarde o más temprano, eso no importa), debe llamar a una de estas dos callbacks:
+
+* `resolve(value)` – resuelto: si el trabajo finalizó con éxito, con el resultado `value`.
+* `reject(error)` – rechazado: si ocurrió un error, con un objeto `error`.
+Para resumir: el ejecutor corre automáticamente e intenta realizar una tarea. Cuando termina con el intento, llama a `resolve` si fue exitoso o `reject` si hubo un error.
+
+El objeto `promise` devuelto por el constructor `new Promise` tiene estas propiedades internas:
+
+* `state` – inicialmente "`pendiente`"; luego cambia a "`cumplido`" cuando se llama a `resolve`, o a "`rechazado`" cuando se llama a `reject`.
+* `result` – inicialmente `undefined`; luego cambia a `valor` cuando se llama a `resolve(valor)`, o a `error` cuando se llama a `reject(error)`.
+
+## Buenas prácticas
+
+- Siempre es buena práctica manejar tanto el caso de la promesa cumplida como el caso de la promesa rechazada utilizando los métodos ``then`` y ``catch`` respectivamente.
+- Encadenar varias promesas utilizando el método ``then`` puede hacer que el código sea más legible y mantenible.
+- Evitar encadenar demasiadas promesas anidadas para evitar el problema conocido como "callback hell".
+
+## Consumidores: then y catch
+Un objeto Promise sirve como enlace entre el ejecutor (el “código productor” o el “cantante”) y las funciones consumidoras (los “fanáticos”), que recibirán un resultado o un error. Las funciones de consumo pueden registrarse (suscribirse) utilizando los métodos `.then` y `.catch`.
+
+### then
+
+El más importante y fundamental es `.then`.
+
+La sintaxis es:
+```
+promise.then(
+  function(result) { /* manejar un resultado exitoso */ },
+  function(error) { /* manejar un error */ }
+);
+```
+El primer argumento de `.then` es una función que se ejecuta cuando se resuelve la promesa y recibe el resultado.
+
+El segundo argumento de `.then` es una función que se ejecuta cuando se rechaza la promesa y recibe el error.
+
+Por ejemplo, aquí hay una reacción a una promesa resuelta con éxito:
+```
+let promise = new Promise(function(resolve, reject) {
+  setTimeout(() => resolve("hecho!"), 1000);
+});
+
+// resolve ejecuta la primera función en .then
+promise.then(
+  result => alert(result), // muestra "hecho!" después de 1 segundo
+  error => alert(error) // no se ejecuta
+);
+```
+La primera función fue ejecutada.
+
+Y en el caso de un rechazo, el segundo:
+```
+let promise = new Promise(function(resolve, reject) {
+  setTimeout(() => reject(new Error("Vaya!")), 1000);
+});
+
+// reject ejecuta la segunda función en .then
+promise.then(
+  result => alert(result), // no se ejecuta
+  error => alert(error) // muestra "Error: ¡Vaya!" después de 1 segundo
+);
+```
+Si solo nos interesan las terminaciones exitosas, entonces podemos proporcionar solo un argumento de función para `.then`:
+```
+let promise = new Promise(resolve => {
+  setTimeout(() => resolve("hecho!"), 1000);
+});
+
+promise.then(alert); // muestra "hecho!" después de 1 segundo
+```
+### catch
+Si solo nos interesan los errores, entonces podemos usar `null` como primer argumento: `.then(null, errorHandlingFunction)`. O podemos usar `.catch(errorHandlingFunction)`, que es exactamente lo mismo:
+```
+let promise = new Promise((resolve, reject) => {
+  setTimeout(() => reject(new Error("Vaya!")), 1000);
+});
+
+// .catch(f) es lo mismo que promise.then(null, f)
+promise.catch(alert); // muestra "Error: ¡Vaya!" después de 1 segundo
+```
+La llamada `.catch(f)` es completamente equivalente a `.then(null, f)`, es solo una forma abreviada.
+
+## Ejemplo de uso
+
+```javascript
+function obtenerDatos() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve('Datos obtenidos');
+    }, 2000);
+  });
+}
+obtenerDatos()
+  .then((resultado) => {
+    console.log(resultado); // Imprime: Datos obtenidos
+  })
+  .catch((error) => {
+    console.error(error);
+  });
+```
+
+En este ejemplo, creamos una función que devuelve una promesa que se resuelve después de 2 segundos. Luego, utilizamos el método ``then`` para manejar el caso de la promesa cumplida e imprimir el resultado en la consola.
+
+Las promesas en JavaScript son una poderosa herramienta para manejar operaciones asincrónicas de manera más eficiente y legible. Su sintaxis sencilla y su capacidad para manejar tanto casos de éxito como de error las convierten en una opción popular para trabajar con código asíncrono.
+
+# ¿Qué hacen async y await por nosotros?
+
+Existe una sintaxis especial para trabajar con promesas de una forma más confortable, llamada “async/await”. Es sorprendentemente fácil de entender y usar.
+
+## Funciones async
+Comencemos con la palabra clave `async`. Puede ser ubicada delante de una función como aquí:
+```
+async function f() {
+  return 1;
+}
+```
+La palabra “async” ante una función significa solamente una cosa: que la función siempre devolverá una promesa. Otros valores serán envueltos y resueltos en una promesa automáticamente.
+
+Por ejemplo, esta función devuelve una promesa resuelta con el resultado de 1; Probémosla:
+```
+async function f() {
+  return 1;
+}
+
+f().then(alert); // 1
+```
+…Podríamos explícitamente devolver una promesa, lo cual sería lo mismo:
+```
+async function f() {
+  return Promise.resolve(1);
+}
+
+f().then(alert); // 1
+```
+Entonces,` async` se asegura de que la función devuelva una promesa, o envuelve las no promesas y las transforma en una. Bastante simple, ¿correcto? Pero no solo eso. Hay otra palabra, `await`, que solo trabaja dentro de funciones `async` y es muy interesante.
+
+## Await
+
+La sintaxis:
+```
+// funciona solamente dentro de funciones async
+let value = await promise;
+```
